@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis Mandiri Teorema Pythagoras — Matematika Kelas 8</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-slate-900 to-blue-900 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-blue-300">Matematika SMP Kelas 8 • Inklusif (UDL)</p>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Kuis Mandiri: Teorema Pythagoras</h1>
+      </div>
+      <div class="flex items-center gap-2 text-xs bg-white/10 px-3 py-1.5 rounded-lg border border-white/15 w-fit">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>3 Pertemuan • Level C2–C4</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- Layar Beranda / Pilih Pertemuan -->
+    <section id="home-screen" class="fade-in">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-2">Selamat Datang di Kuis Mandiri</h2>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          Pilih pertemuan di bawah ini untuk memulai kuis. Setiap soal ditulis dengan bahasa yang jelas dan langsung, dilengkapi petunjuk visual, dan langsung menampilkan pembahasan setelah kamu memilih jawaban.
+        </p>
+
+        <!-- Input Nama Opsional -->
+        <div class="max-w-sm">
+          <label for="student-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama / Inisial Murid (Opsional):</label>
+          <input type="text" id="student-name" placeholder="Contoh: EF" maxlength="30"
+            class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-slate-50">
+        </div>
+      </div>
+
+      <!-- Kartu Pilihan Pertemuan -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Pertemuan 1 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800">Pertemuan 1</span>
+              <span class="text-xs font-semibold text-slate-500">C2–C3 • 5 Soal</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mb-1.5">Tangga &amp; Objek Nyata</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Mengidentifikasi sisi miring, sudut 90°, serta menghitung panjang sisi pada tangga, tiang bendera, dan perosotan.
+            </p>
+          </div>
+          <button onclick="startQuiz(0)"
+            class="w-full py-2.5 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold transition cursor-pointer">
+            Mulai Kuis 1
+          </button>
+        </div>
+
+        <!-- Pertemuan 2 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between hover:border-emerald-400 hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">Pertemuan 2</span>
+              <span class="text-xs font-semibold text-slate-500">C2–C3 • 5 Soal</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mb-1.5">Peta &amp; Jalur Kereta Api</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Menafsirkan lintasan horizontal–vertikal pada grid dan menentukan jarak lurus terpendek antar dua stasiun kereta.
+            </p>
+          </div>
+          <button onclick="startQuiz(1)"
+            class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition cursor-pointer">
+            Mulai Kuis 2
+          </button>
+        </div>
+
+        <!-- Pertemuan 3 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between hover:border-indigo-400 hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">Pertemuan 3</span>
+              <span class="text-xs font-semibold text-slate-500">C3–C4 • 5 Soal</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mb-1.5">Proyek Gabungan &amp; Akhir</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Menganalisis penghematan jarak rel, kawat penyangga jembatan, tripel Pythagoras, dan tangga darurat.
+            </p>
+          </div>
+          <button onclick="startQuiz(2)"
+            class="w-full py-2.5 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold transition cursor-pointer">
+            Mulai Kuis 3
+          </button>
+        </div>
+      </div>
+
+      <!-- Kode Warna Referensi Visual -->
+      <div class="mt-6 bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-slate-700">
+        <span class="font-bold text-slate-900">Panduan Warna Segitiga Siku-Siku:</span>
+        <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-red-500 inline-block"></span> Sisi Miring (c)</span>
+        <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-blue-600 inline-block"></span> Sisi Tegak / Tinggi (b)</span>
+        <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-emerald-600 inline-block"></span> Alas / Mendatar (a)</span>
+      </div>
+    </section>
+
+    <!-- Layar Kuis -->
+    <section id="quiz-screen" class="hidden fade-in">
+      <!-- Bar Atas Kuis -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <button onclick="goHome()"
+          class="text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white border border-slate-300 px-3 py-1.5 rounded-lg transition cursor-pointer">
+          ← Kembali ke Menu
+        </button>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span id="quiz-badge" class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800">Pertemuan 1</span>
+          <span id="progress-text" class="text-slate-600">Soal 1 dari 5</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-5">
+        <div id="progress-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 20%;"></div>
+      </div>
+
+      <!-- Kartu Soal -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <p id="question-level" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Level C2</p>
+        <h2 id="question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-4"></h2>
+
+        <!-- Ilustrasi SVG Opsional -->
+        <div id="question-visual" class="mb-5 flex justify-center"></div>
+
+        <!-- Pilihan Jawaban -->
+        <div id="options-container" class="space-y-2.5"></div>
+
+        <!-- Kotak Pembahasan -->
+        <div id="feedback-box" class="hidden mt-5 p-4 rounded-xl border text-sm">
+          <p id="feedback-title" class="font-bold mb-1"></p>
+          <p id="feedback-text" class="text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- Tombol Lanjut -->
+        <div class="mt-6 flex justify-end">
+          <button id="next-btn" onclick="nextQuestion()" class="hidden py-2.5 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition cursor-pointer">
+            Soal Berikutnya →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layar Hasil -->
+    <section id="result-screen" class="hidden fade-in">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 text-center">
+        <p class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">Hasil Kuis Mandiri</p>
+        <h2 id="result-title" class="text-2xl font-extrabold text-slate-900 mb-2">Pertemuan 1 Selesai!</h2>
+        <p id="result-student" class="text-sm text-slate-600 mb-5"></p>
+
+        <div class="inline-flex items-center justify-center w-28 h-28 rounded-full bg-blue-50 border-4 border-blue-600 mb-5">
+          <div>
+            <span id="score-value" class="block text-3xl font-extrabold text-blue-900">0</span>
+            <span class="text-xs font-semibold text-blue-700">dari 100</span>
+          </div>
+        </div>
+
+        <p id="result-summary" class="text-sm font-semibold text-slate-800 mb-6"></p>
+
+        <!-- Ringkasan Jawaban -->
+        <div id="review-list" class="text-left space-y-3 mb-6 max-w-2xl mx-auto"></div>
+
+        <!-- Kotak Pesan Salin -->
+        <div id="copy-toast" class="hidden mb-4 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg py-2 px-3 inline-block">
+          Rekap hasil berhasil disalin!
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="copyResult()"
+            class="py-2.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition cursor-pointer">
+            Salin Rekap Hasil
+          </button>
+          <button onclick="retryQuiz()"
+            class="py-2.5 px-5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold transition cursor-pointer">
+            Ulangi Kuis
+          </button>
+          <button onclick="goHome()"
+            class="py-2.5 px-5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold transition cursor-pointer">
+            Pilih Pertemuan Lain
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-xs text-slate-500 py-4 px-4 border-t border-slate-200 bg-white">
+    Kuis Mandiri Teorema Pythagoras • Kelas 8 SMP • Ramah Inklusi &amp; Siap GitHub Pages
+  </footer>
+
+  <script>
+    // SVG Helper untuk segitiga siku-siku dengan kode warna konsisten
+    function makeRightTriangleSVG(labelAlas, labelTinggi, labelMiring, subtitle) {
+      return `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 max-w-xs w-full">
+          <svg viewBox="0 0 260 155" class="w-full h-auto" role="img" aria-label="Diagram segitiga siku-siku">
+            <!-- Sudut siku-siku -->
+            <rect x="40" y="106" width="14" height="14" fill="none" stroke="#334155" stroke-width="2"/>
+            <!-- Alas (Hijau) -->
+            <line x1="40" y1="120" x2="210" y2="120" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+            <!-- Tinggi (Biru) -->
+            <line x1="40" y1="120" x2="40" y2="25" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+            <!-- Sisi Miring (Merah) -->
+            <line x1="40" y1="25" x2="210" y2="120" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+            <!-- Label Alas -->
+            <text x="125" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">${labelAlas}</text>
+            <!-- Label Tinggi -->
+            <text x="32" y="76" text-anchor="end" font-size="12" font-weight="700" fill="#1d4ed8">${labelTinggi}</text>
+            <!-- Label Miring -->
+            <text x="135" y="64" text-anchor="start" font-size="12" font-weight="700" fill="#dc2626">${labelMiring}</text>
+            <!-- Sudut 90 -->
+            <text x="58" y="114" font-size="10" font-weight="600" fill="#334155">90°</text>
+          </svg>
+          ${subtitle ? `<p class="text-[11px] text-center text-slate-500 mt-1">${subtitle}</p>` : ''}
+        </div>
+      `;
+    }
+
+    // Data 3 Kuis Mandiri (5 soal per pertemuan)
+    const quizzes = [
+      {
+        title: "Pertemuan 1: Tangga & Objek Nyata",
+        badge: "Pertemuan 1 • C2–C3",
+        questions: [
+          {
+            level: "Level C2 (Memahami)",
+            question: "Sebuah tangga bersandar pada dinding vertikal yang berdiri tegak lurus di atas lantai datar. Dalam sketsa segitiga siku-siku yang terbentuk, bagian manakah yang berperan sebagai sisi miring (hipotenusa)?",
+            visual: makeRightTriangleSVG("Lantai (a)", "Dinding (b)", "?", "Sisi miring berada di depan sudut 90°"),
+            options: [
+              "Tinggi dinding vertikal",
+              "Jarak kaki tangga ke dinding di lantai",
+              "Panjang tangga itu sendiri",
+              "Sudut siku-siku antara dinding dan lantai"
+            ],
+            correct: 2,
+            explanation: "Dinding dan lantai membentuk sudut 90°. Sisi yang berada tepat di depan sudut 90° (garis merah) adalah tangga itu sendiri, sehingga tangga berperan sebagai sisi miring (hipotenusa)."
+          },
+          {
+            level: "Level C3 (Menerapkan)",
+            question: "Sebuah tangga sepanjang 5 m bersandar pada dinding. Jarak kaki tangga ke dinding pada lantai datar adalah 3 m. Dinding dan lantai membentuk sudut 90°. Berapakah tinggi ujung atas tangga dari lantai?",
+            visual: makeRightTriangleSVG("3 m", "b = ?", "5 m", "Rumus: b² = c² - a²"),
+            options: ["2 m", "4 m", "6 m", "8 m"],
+            correct: 1,
+            explanation: "Gunakan b² = c² - a² = 5² - 3² = 25 - 9 = 16. Maka b = √16 = 4 m."
+          },
+          {
+            level: "Level C3 (Menerapkan)",
+            question: "Sebuah tiang bendera berdiri tegak lurus di tanah datar dengan tinggi 12 m. Seutas tali ditarik lurus dari puncak tiang ke sebuah patok di tanah yang berjarak 5 m dari pangkal tiang. Berapakah panjang tali tersebut?",
+            visual: makeRightTriangleSVG("5 m", "12 m", "c = ?", "Rumus: c² = a² + b²"),
+            options: ["13 m", "15 m", "17 m", "19 m"],
+            correct: 0,
+            explanation: "Tali adalah sisi miring (c). Maka c² = 5² + 12² = 25 + 144 = 169. Jadi c = √169 = 13 m."
+          },
+          {
+            level: "Level C3 (Menerapkan)",
+            question: "Sebuah perosotan taman memiliki tinggi tangga tegak 6 m dan panjang papan luncur miring 10 m. Jika tangga tegak membentuk sudut 90° dengan permukaan tanah datar, berapakah jarak mendatar antara kaki tangga dan ujung bawah papan luncur?",
+            visual: makeRightTriangleSVG("a = ?", "6 m", "10 m", "Rumus: a² = c² - b²"),
+            options: ["4 m", "6 m", "8 m", "12 m"],
+            correct: 2,
+            explanation: "Jarak mendatar adalah alas (a). Maka a² = 10² - 6² = 100 - 36 = 64. Jadi a = √64 = 8 m."
+          },
+          {
+            level: "Level C2 (Memahami)",
+            question: "Pada segitiga siku-siku dengan sisi siku-siku a (alas), b (tinggi), dan sisi miring c, manakah pernyataan rumus yang BENAR untuk mencari panjang sisi alas (a)?",
+            visual: "",
+            options: [
+              "a² = b² + c²",
+              "a² = c² - b²",
+              "a² = b² - c²",
+              "a = c - b"
+            ],
+            correct: 1,
+            explanation: "Dari rumus dasar a² + b² = c², untuk mencari a² kita kurangkan b² dari kedua sisi, sehingga diperoleh a² = c² - b²."
+          }
+        ]
+      },
+      {
+        title: "Pertemuan 2: Peta & Jalur Kereta Api",
+        badge: "Pertemuan 2 • C2–C3",
+        questions: [
+          {
+            level: "Level C3 (Menerapkan)",
+            question: "Pada peta berpetak (grid), sebuah kereta api berangkat dari Stasiun A ke arah Timur sejauh 6 km, lalu berbelok tegak lurus (90°) ke arah Utara sejauh 8 km menuju Stasiun B. Jika dibuat jalur rel lurus dari Stasiun A langsung ke Stasiun B, berapakah jarak garis lurus terpendek tersebut?",
+            visual: makeRightTriangleSVG("Timur: 6 km", "Utara: 8 km", "c = ?", "Jalur lurus dari Stasiun A ke B"),
+            options: ["10 km", "12 km", "14 km", "16 km"],
+            correct: 0,
+            explanation: "Jarak lurus adalah sisi miring (c). Maka c² = 6² + 8² = 36 + 64 = 100. Jadi c = √100 = 10 km."
+          },
+          {
+            level: "Level C2 (Memahami)",
+            question: "Dalam peta berpetak (grid), setiap 1 kotak satuan mewakili 1 km. Stasiun M berada di titik koordinat (2, 1) dan Stasiun N berada di titik koordinat (5, 5). Berapakah selisih jarak mendatar (horizontal) dan jarak tegak (vertikal) antara kedua stasiun tersebut?",
+            visual: "",
+            options: [
+              "Mendatar 2 km dan tegak 3 km",
+              "Mendatar 3 km dan tegak 4 km",
+              "Mendatar 4 km dan tegak 3 km",
+              "Mendatar 7 km dan tegak 6 km"
+            ],
+            correct: 1,
+            explanation: "Selisih mendatar (x) = 5 - 2 = 3 km. Selisih tegak (y) = 5 - 1 = 4 km."
+          },
+          {
+            level: "Level C3 (Menerapkan)",
+            question: "Sebuah jalur kereta cepat lurus menghubungkan Stasiun P dan Stasiun Q dengan jarak terpendek 25 km. Pada peta, Stasiun Q terletak 7 km di sebelah Timur dari garis vertikal Stasiun P. Berapakah jarak Stasiun Q di sebelah Utara Stasiun P?",
+            visual: makeRightTriangleSVG("7 km", "Utara = ?", "25 km", "Rumus: b² = c² - a²"),
+            options: ["18 km", "20 km", "24 km", "32 km"],
+            correct: 2,
+            explanation: "b² = 25² - 7² = 625 - 49 = 576. Maka b = √576 = 24 km."
+          },
+          {
+            level: "Level C2 (Memahami)",
+            question: "Mengapa jarak garis lurus terpendek antara dua stasiun di peta selalu lebih pendek dibandingkan jumlah jarak rel yang berbelok ke arah Timur lalu ke arah Utara?",
+            visual: "",
+            options: [
+              "Karena sisi miring selalu lebih panjang daripada jumlah dua sisi siku-siku",
+              "Karena sisi miring selalu lebih pendek daripada jumlah dua sisi siku-siku",
+              "Karena kereta api melaju lebih lambat saat berbelok",
+              "Karena arah Utara memiliki skala peta yang berbeda"
+            ],
+            correct: 1,
+            explanation: "Pada setiap segitiga siku-siku, panjang sisi miring (c) selalu memenuhi c < a + b. Contohnya 10 km < 6 km + 8 km (14 km)."
+          },
+          {
+            level: "Level C3 (Menerapkan)",
+            question: "Pada peta jalur kereta, Stasiun X berada di (0, 0) dan Stasiun Y berada di (9, 12). Jika 1 satuan grid sama dengan 1 km, berapakah jarak garis lurus dari Stasiun X ke Stasiun Y?",
+            visual: makeRightTriangleSVG("9 km", "12 km", "c = ?", "Stasiun X (0,0) → Y (9,12)"),
+            options: ["13 km", "15 km", "18 km", "21 km"],
+            correct: 1,
+            explanation: "a = 9 km, b = 12 km. Maka c² = 9² + 12² = 81 + 144 = 225. Jadi c = √225 = 15 km."
+          }
+        ]
+      },
+      {
+        title: "Pertemuan 3: Proyek Gabungan & Akhir",
+        badge: "Pertemuan 3 • C3–C4",
+        questions: [
+          {
+            level: "Level C4 (Menganalisis)",
+            question: "Sebuah jalur kereta api dari Stasiun Kota ke Stasiun Pelabuhan menempuh rute 12 km ke Timur lalu 16 km ke Utara. Jika pemerintah membangun jalur lurus langsung (jalan pintas rel) antar kedua stasiun tersebut, berapa kilometer jarak tempuh yang berhasil dihemat?",
+            visual: makeRightTriangleSVG("12 km", "16 km", "c = ?", "Hemat = (12 + 16) - c"),
+            options: ["4 km", "8 km", "12 km", "20 km"],
+            correct: 1,
+            explanation: "Rute berbelok = 12 + 16 = 28 km. Jarak lurus c = √(12² + 16²) = √(144 + 256) = √400 = 20 km. Jarak yang dihemat = 28 - 20 = 8 km."
+          },
+          {
+            level: "Level C4 (Menganalisis)",
+            question: "Tiang penyangga jembatan kereta berdiri tegak lurus setinggi 8 m di atas tanah datar. Dua kawat baja penyangga ditarik dari puncak tiang ke dua titik di tanah sebelah kiri dan kanan tiang, masing-masing berjarak 6 m dari pangkal tiang. Berapakah panjang TOTAL kedua kawat baja tersebut?",
+            visual: makeRightTriangleSVG("6 m (tiap sisi)", "8 m", "c = ?", "Total = 2 × panjang 1 kawat"),
+            options: ["10 m", "14 m", "20 m", "28 m"],
+            correct: 2,
+            explanation: "Panjang 1 kawat c = √(6² + 8²) = √(36 + 64) = 10 m. Karena ada 2 kawat yang sama panjang, totalnya = 2 × 10 = 20 m."
+          },
+          {
+            level: "Level C3 (Menerapkan)",
+            question: "Manakah dari tiga ukuran panjang sisi berikut ini yang dapat membentuk sketsa segitiga siku-siku (tripel Pythagoras) untuk desain penyangga jembatan kereta?",
+            visual: "",
+            options: [
+              "5 m, 6 m, 10 m",
+              "6 m, 8 m, 12 m",
+              "8 m, 15 m, 17 m",
+              "9 m, 12 m, 16 m"
+            ],
+            correct: 2,
+            explanation: "Periksa 8² + 15² = 64 + 225 = 289, dan 17² = 289. Karena sama, (8, 15, 17) adalah tripel Pythagoras."
+          },
+          {
+            level: "Level C4 (Menerapkan & Menganalisis)",
+            question: "Sebuah kereta melaju dari Stasiun A ke Stasiun B sejauh 3 km ke Timur lalu 4 km ke Utara. Kemudian dari Stasiun B ke Stasiun C sejauh 6 km ke Timur lalu 8 km ke Utara. Berapakah total jarak garis lurus jika dihitung dari A langsung ke B lalu B langsung ke C?",
+            visual: "",
+            options: ["10 km", "15 km", "18 km", "21 km"],
+            correct: 1,
+            explanation: "Jarak lurus A ke B = √(3² + 4²) = 5 km. Jarak lurus B ke C = √(6² + 8²) = 10 km. Total jarak = 5 + 10 = 15 km."
+          },
+          {
+            level: "Level C3 (Menerapkan)",
+            question: "Sebuah tangga darurat jembatan sepanjang 13 m dipasang bersandar ke dinding vertikal setinggi 12 m. Agar tidak tergelincir, kaki tangga harus dipasang tepat di atas bantalan tanah datar. Berapakah jarak kaki tangga dari dinding jembatan?",
+            visual: makeRightTriangleSVG("a = ?", "12 m", "13 m", "Rumus: a² = c² - b²"),
+            options: ["3 m", "5 m", "7 m", "9 m"],
+            correct: 1,
+            explanation: "a² = 13² - 12² = 169 - 144 = 25. Maka a = √25 = 5 m."
+          }
+        ]
+      }
+    ];
+
+    let currentQuizIndex = 0;
+    let currentQuestionIndex = 0;
+    let userAnswers = [];
+
+    function goHome() {
+      document.getElementById('home-screen').classList.remove('hidden');
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+    }
+
+    function startQuiz(quizIdx) {
+      currentQuizIndex = quizIdx;
+      currentQuestionIndex = 0;
+      userAnswers = [];
+
+      document.getElementById('home-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+
+      document.getElementById('quiz-badge').textContent = quizzes[quizIdx].badge;
+      renderQuestion();
+    }
+
+    function retryQuiz() {
+      startQuiz(currentQuizIndex);
+    }
+
+    function renderQuestion() {
+      const quiz = quizzes[currentQuizIndex];
+      const q = quiz.questions[currentQuestionIndex];
+      const total = quiz.questions.length;
+
+      document.getElementById('progress-text').textContent = `Soal ${currentQuestionIndex + 1} dari ${total}`;
+      document.getElementById('progress-bar').style.width = `${((currentQuestionIndex + 1) / total) * 100}%`;
+      document.getElementById('question-level').textContent = q.level;
+      document.getElementById('question-text').textContent = q.question;
+      document.getElementById('question-visual').innerHTML = q.visual || '';
+
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-blue-50 hover:border-blue-400 text-sm font-medium text-slate-800 transition flex items-start gap-3 cursor-pointer";
+        btn.innerHTML = `
+          <span class="shrink-0 w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center">${letters[idx]}</span>
+          <span>${opt}</span>
+        `;
+        btn.onclick = () => selectAnswer(idx);
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById('feedback-box').classList.add('hidden');
+      document.getElementById('next-btn').classList.add('hidden');
+    }
+
+    function selectAnswer(selectedIdx) {
+      const quiz = quizzes[currentQuizIndex];
+      const q = quiz.questions[currentQuestionIndex];
+      const isCorrect = selectedIdx === q.correct;
+
+      userAnswers.push({
+        question: q.question,
+        selected: q.options[selectedIdx],
+        correct: q.options[q.correct],
+        isCorrect: isCorrect
+      });
+
+      // Kunci tombol pilihan & beri warna
+      const buttons = document.getElementById('options-container').querySelectorAll('button');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-blue-50', 'hover:border-blue-400', 'cursor-pointer');
+        if (idx === q.correct) {
+          btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+          btn.querySelector('span').className = "shrink-0 w-6 h-6 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center";
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('bg-red-50', 'border-red-400', 'text-red-900');
+          btn.querySelector('span').className = "shrink-0 w-6 h-6 rounded-lg bg-red-600 text-white font-bold text-xs flex items-center justify-center";
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      // Tampilkan pembahasan
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackText = document.getElementById('feedback-text');
+
+      feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-red-50', 'border-red-300');
+      if (isCorrect) {
+        feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300');
+        feedbackTitle.className = "font-bold mb-1 text-emerald-800";
+        feedbackTitle.textContent = "Benar! Kerja bagus.";
+      } else {
+        feedbackBox.classList.add('bg-red-50', 'border-red-300');
+        feedbackTitle.className = "font-bold mb-1 text-red-800";
+        feedbackTitle.textContent = `Kurang tepat. Jawaban yang benar: ${q.options[q.correct]}`;
+      }
+      feedbackText.textContent = q.explanation;
+
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = currentQuestionIndex < quiz.questions.length - 1 ? "Soal Berikutnya →" : "Lihat Hasil →";
+    }
+
+    function nextQuestion() {
+      const quiz = quizzes[currentQuizIndex];
+      if (currentQuestionIndex < quiz.questions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+      document.getElementById('copy-toast').classList.add('hidden');
+
+      const quiz = quizzes[currentQuizIndex];
+      const correctCount = userAnswers.filter(a => a.isCorrect).length;
+      const total = quiz.questions.length;
+      const score = Math.round((correctCount / total) * 100);
+      const studentName = document.getElementById('student-name').value.trim();
+
+      document.getElementById('result-title').textContent = `${quiz.title} Selesai!`;
+      document.getElementById('result-student').textContent = studentName ? `Nama / Inisial: ${studentName}` : '';
+      document.getElementById('score-value').textContent = score;
+      document.getElementById('result-summary').textContent = `Kamu menjawab benar ${correctCount} dari ${total} soal.`;
+
+      const reviewList = document.getElementById('review-list');
+      reviewList.innerHTML = userAnswers.map((ans, idx) => `
+        <div class="p-3.5 rounded-xl border ${ans.isCorrect ? 'bg-emerald-50/60 border-emerald-200' : 'bg-red-50/60 border-red-200'}">
+          <p class="text-xs font-bold ${ans.isCorrect ? 'text-emerald-800' : 'text-red-800'} mb-1">
+            Soal ${idx + 1} • ${ans.isCorrect ? 'Benar' : 'Perlu Latihan'}
+          </p>
+          <p class="text-xs text-slate-700 mb-1">${ans.question}</p>
+          <p class="text-xs text-slate-800"><strong>Jawabanmu:</strong> ${ans.selected} ${ans.isCorrect ? '' : `| <strong>Kunci:</strong> ${ans.correct}`}</p>
+        </div>
+      `).join('');
+    }
+
+    function copyResult() {
+      const quiz = quizzes[currentQuizIndex];
+      const correctCount = userAnswers.filter(a => a.isCorrect).length;
+      const score = Math.round((correctCount / quiz.questions.length) * 100);
+      const studentName = document.getElementById('student-name').value.trim() || '-';
+
+      const text = [
+        `REKAP KUIS MANDIRI TEOREMA PYTHAGORAS`,
+        `Nama / Inisial: ${studentName}`,
+        `Materi: ${quiz.title}`,
+        `Skor: ${score} / 100 (${correctCount} dari ${quiz.questions.length} benar)`
+      ].join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
